@@ -1,0 +1,226 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Perfect powers with small exponents from products of terms in progression"
+  description: >-
+    Lean 4 formalization of Theorems 1.2, 1.4, and 1.5 of Kyle Pratt's paper,
+    conditional on four explicit hypotheses: affine Faltings, a superelliptic
+    genus lower bound, Remond's rational-point bound, and a uniform estimate
+    for primes in arithmetic progressions. The results classify perfect-power
+    products of consecutive progression terms and constrain products with a
+    smooth coefficient or omitted terms, for sufficiently large length k and
+    every integer exponent between 2 and (log log k)^(1/5). One absolute
+    threshold works uniformly in the exponent and progression data; effective
+    computability is outside scope. The development also proves,
+    unconditionally, nonsquareness of products of at least two consecutive
+    positive odd integers and of k consecutive positive integers whose first
+    term is at most k.
+  authors:
+    - "Kyle Pratt"
+  responsible_maintainers:
+    - "Kyle Pratt"
+  license: "Apache-2.0"
+
+# This repository contains the substantive proof development, not just a wrapper.
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D61", "11B13", "11G30"]
+
+sources:
+  - title: "Perfect powers with small exponents from products of terms in progression"
+    authors: ["Kyle Pratt"]
+    id: "arXiv:2611.33008v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.33008v1"
+    relationship: "adapts"
+    author_endorsement: "participated"
+    note: >-
+      Principal mathematical source: Theorems 1.2, 1.4, and 1.5, Lemma 3.6,
+      and their supporting arguments. The author directed the formalization.
+      Statement correspondence was reviewed against the author's draft on
+      November 19, 2026; the reviewed text extraction has SHA-256
+      ED379DAD2D1C29E728FAC11E32CEBFF732569B723BF6EE3690819A785549D8E2.
+      The arXiv identifier supplies a public bibliographic reference; a fresh
+      comparison of that public revision with the reviewed draft is not claimed.
+      The Lean main theorem assumes four explicit external inputs and asserts
+      existence, rather than effective computability, of the threshold.
+      Theorem 1.2 retains the necessary-condition direction. Proof substitutions
+      and narrower intermediate statements are documented in
+      PerfectPowers/PaperComparison.lean and README.md.
+  - title: "Endlichkeitssätze für abelsche Varietäten über Zahlkörpern"
+    authors: ["Gerd Faltings"]
+    type: "paper"
+    id: "Inventiones Mathematicae 73(3) (1983), 349-366"
+    relationship: "background"
+    note: >-
+      Literature basis for the affine Faltings hypothesis. This development
+      does not formalize Faltings' theorem. The passage to the affine-plane
+      formulation and the geometric comparison conventions are included in
+      the accepted external boundary described in EXTERNAL_INPUTS.txt.
+  - title: "Nombre de points rationnels des courbes"
+    authors: ["Gaël Rémond"]
+    type: "paper"
+    id: "https://doi.org/10.1112/plms/pdq005"
+    location: "Proceedings of the London Mathematical Society (3) 101 (2010), 759-794; Théorème 1.1"
+    relationship: "background"
+    note: >-
+      Literature basis for the explicit RemondStatement hypothesis, not a
+      theorem proved here. Only the finite branch is assumed: for an
+      integer-coefficient polynomial F of total degree D and a natural
+      coefficient bound M >= 3, finiteness of the rational zero set implies
+      cardinality at most exp(5^(D^4) * log M * log(log M)). Finiteness is an
+      explicit prerequisite, and the exponent on five is nested.
+  - title: "The Stacks Project: Curves and function fields; Genus of a curve"
+    authors: ["The Stacks Project Authors"]
+    type: "other"
+    id: "https://stacks.math.columbia.edu/tag/0BXX"
+    location: "Section 53.2 (tag 0BXX) and Lemma 53.8.4 (tag 0BY6)"
+    relationship: "background"
+    note: >-
+      References for smooth projective models and the interpretation of genus
+      by regular differentials; see also
+      https://stacks.math.columbia.edu/tag/0BY6. These are mathematical
+      conventions for the accepted external interfaces, not Lean dependencies
+      or internally formalized comparison theorems.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The main result is PerfectPowers.mainResults_of_external_inputs, exposed
+    for Comparator as PerfectPowersChallenge.main_results in Solution.lean.
+    It proves a single absolute threshold, uniform in every allowed exponent
+    and all progression data, for the three main specifications. Exactly four
+    propositions are explicit theorem arguments: AffineFaltingsStatement,
+    SuperellipticGenusStatement, RemondStatement, and PrimeAPStatement.
+    They are neither global mathematical axioms nor internally proved inputs.
+    The genus uses the actual coordinate function field and differentials
+    regular at every discrete valuation subring, including places at infinity.
+    Comparison with smooth-projective genus and passage to affine Faltings
+    remain inside the accepted external boundary. Absolute irreducibility,
+    geometric affine nonsingularity, and the deduction of the needed family
+    finiteness from Faltings and the genus bound are proved internally.
+    Lemma 3.6 and the consecutive-product obstruction for 1 <= a <= k are
+    unconditional. No unrestricted consecutive-perfect-power theorem, exact
+    genus formula, full original Lemma 4.1 or Lemma 4.4, proof of the four
+    external inputs, or effective computation of the threshold is claimed.
+  # These counts exclude the three deliberate specification holes in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      # Exact historical model identifiers are not recorded in the project records.
+      models: []
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex generated and iteratively revised the Lean development under
+        Kyle Pratt's mathematical direction, using Lean 4.36.0, mathlib at
+        commit cedb8afa01aa10d8483a3740b748a59502bb8c7e, compiler feedback,
+        proof-dependency audits, interface-equivalence checks, and Comparator
+        with the toolchain's independent proof checkers. Development used a
+        local Windows workspace; sandboxed verification used Ubuntu under
+        WSL 2 and the repository's GitHub Actions workflow.
+      cost:
+        wall_time: "Not tracked for the full development"
+        spend_usd: "Not tracked"
+        hardware: "Local Windows computer, Ubuntu under WSL 2, and GitHub Actions runners"
+      prompting_notes: >-
+        Work followed the author's mathematical direction and scope decisions,
+        including acceptance of the four external propositions as hypotheses
+        and exclusion of effective computability of the threshold. Proofs were
+        iterated using Lean feedback and checked against the paper's statements.
+  spend_usd: "Not tracked"
+  notes: >-
+    Kyle Pratt supplied the paper, mathematical direction, and scope decisions.
+    Codex generated and iterated the formalization and its supporting tools
+    and documentation; this is not a manually authored Lean development.
+    Exact historical model names and aggregate time and monetary costs are
+    not recorded in the available project records. AI assistance with the
+    source manuscript is separate from this formalization workflow.
+
+fidelity:
+  divergences: >-
+    The formalization retains the principal numerical conclusions, density
+    conditions, signed cases, and uniform exponent range under four explicit
+    external hypotheses, while omitting effective computability. Internally
+    ell^5 <= log(log k) replaces the equivalent fifth-root range; the equivalence
+    is proved, and Challenge uses the paper's range. Elementary nonsquareness
+    arguments replace the Saradha citation and the required restricted
+    Erdos-Selfridge application. The proof of Theorem 1.4 uses an eventual
+    (x, 5x/4] prime interval from mathlib's ordinary prime number theorem.
+    A tuple-extraction result with a stronger size condition and altered
+    constant replaces the full sieve-based Lemma 4.4; the needed uniform
+    threshold is proved. Explicit factorial estimates and coefficient-dependent
+    blocks replace asymptotic and dyadic arguments in Lemmas 5.3-5.5, with a
+    stronger heavy-fiber bound. The curve applications use an equivalent signed
+    coordinate choice with positive shifts. The genus hypothesis supplies only
+    the lower bound needed at branchCount ell, not the full original genus
+    formula or range of Lemma 4.1. See PerfectPowers/PaperComparison.lean and
+    EXTERNAL_INPUTS.txt for the precise changes and geometric boundary.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The authoring agent reviewed the statement interfaces, literature-input
+    formulations, and correspondence with the paper draft on November 19,
+    2026. This is authoring-process review, not independent human or separate
+    agent review. No independent mathematical peer review or Palomar editorial
+    review is claimed. On November 24, 2026 a clean Ubuntu 24.04.5 LTS run
+    under WSL 2 passed sandboxed Comparator with --paranoid; Lean default,
+    Lean paranoid, lean4lean, NanoDa, con-leche, and con-ron accepted all three
+    targets. The library and wrapper builds, dependency audits, and five
+    interface-equivalence checks passed. The three deliberate Challenge
+    placeholders are excluded from proof-development sorry counts. The first
+    hosted GitHub Actions run also passed all build, audit, and Comparator
+    steps at commit 4d47f5154b0f47e7dc09c70b062b7c0fa4e0fcb8:
+    https://github.com/kylevpratt/perfect-powers-with-small-exponents-from-products-of-terms-in-progression/actions/runs/45499122897.
+    These are recorded checks of prior snapshots; no new proof build is
+    implied by preparation of this metadata. Axiom audits do not prove the
+    four external propositions, because those occur as theorem arguments.
+
+alignment:
+  namespace: "PerfectPowersChallenge"
+  statements:
+    - source: "Pratt, Theorems 1.2, 1.4, and 1.5"
+      lean: "PerfectPowersChallenge.main_results"
+      module: "Solution"
+      status: "proved conditional on four explicit hypotheses"
+      note: >-
+        One absolute threshold gives all three conclusions uniformly in the
+        allowed exponent and progression data. Theorem 1.5 bounds the step
+        and start and forces smoothness for dense index sets, with step 1 or 2
+        for very dense sets. Theorem 1.4 classifies the endpoint ranges for
+        full products. Theorem 1.2 restricts perfect powers with coefficient 1
+        to exponent 2, step 2, and its two stated signed families. The four
+        hypotheses and effectivity limitation are recorded in status.scope.
+    - source: "Pratt, Lemma 3.6"
+      lean: "PerfectPowersChallenge.lemma_3_6"
+      module: "Solution"
+      status: "proved unconditionally with an elementary replacement proof"
+      note: >-
+        For every positive odd natural number m and k >= 2, the product of
+        m, m+2, ..., m+2(k-1) is not a square. No external hypothesis is used.
+    - source: "Pratt, proof of Theorem 1.2: the consecutive-product square obstruction"
+      lean: "PerfectPowersChallenge.consecutive_product_nonsquare"
+      module: "Solution"
+      status: "proved unconditionally in the restricted range needed"
+      note: >-
+        For k >= 2 and 1 <= a <= k, the product of a, a+1, ..., a+k-1 is not
+        a square. This is an elementary replacement for the required
+        Erdos-Selfridge application; there is no claim for a > k or for
+        arbitrary perfect powers.
+
+acknowledgements: >-
+  Lean, mathlib, Comparator, and the bundled independent proof checkers provide
+  the formalization and verification infrastructure. Kyle Pratt authored the
+  source paper and directed the formalization. Material AI contributions are
+  credited in automation. The repository's Apache-2.0 license covers its own
+  code and documentation; cited sources and dependencies retain their own
+  licenses. No separate prior formalization is identified in the project
+  records; the empty related_formalizations list is not an exhaustive search
+  claim.
